@@ -2,6 +2,8 @@
 
 🔗 Lien de l'application : [Easy Loan Amortization](https://easy-loan-amortization.streamlit.app)
 
+🔗 Version web : [Simulateur de crédit](https://houssainebenadou-bit.github.io/Loan-Amortization-Calculator/)
+
 Application web qui calcule la mensualité d'un crédit et affiche le tableau d'amortissement.
 Le projet existe en deux versions qui partagent la même logique de calcul :
 

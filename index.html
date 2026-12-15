@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur de crédit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Simulateur de crédit</h1>
+    <p>Calculez votre mensualité, le coût total du crédit et le tableau d'amortissement.</p>
+  </header>
+
+  <main>
+    <!-- Formulaire de saisie -->
+    <section class="carte">
+      <h2>Votre crédit</h2>
+
+      <div class="champs">
+        <div class="champ">
+          <label for="montant">Montant du projet (DH)</label>
+          <input type="number" id="montant" value="100000" min="1000" step="1000">
+        </div>
+
+        <div class="champ">
+          <label for="apport">Apport personnel (DH)</label>
+          <input type="number" id="apport" value="0" min="0" step="1000">
+        </div>
+
+        <div class="champ">
+          <label for="taux">Taux annuel (%)</label>
+          <input type="number" id="taux" value="5" min="0" step="0.1">
+        </div>
+
+        <div class="champ">
+          <label for="duree">Durée (mois)</label>
+          <input type="number" id="duree" value="120" min="1" step="1">
+        </div>
+
+        <div class="champ">
+          <label for="assurance">Assurance mensuelle (DH)</label>
+          <input type="number" id="assurance" value="0" min="0" step="10">
+        </div>
+
+        <div class="champ">
+          <label for="revenu">Revenu mensuel (DH, optionnel)</label>
+          <input type="number" id="revenu" value="" min="0" step="500" placeholder="Ex : 8000">
+        </div>
+      </div>
+
+      <p id="erreur" class="erreur" role="alert"></p>
+      <button id="btn-calculer" type="button">Calculer</button>
+    </section>
+
+    <!-- Résultats -->
+    <section class="carte" aria-live="polite">
+      <h2>Résultats</h2>
+      <div class="resultats">
+        <div class="resultat">
+          <span class="libelle">Capital emprunté</span>
+          <span class="valeur" id="res-capital">—</span>
+        </div>
+        <div class="resultat">
+          <span class="libelle">Mensualité totale</span>
+          <span class="valeur" id="res-mensualite">—</span>
+        </div>
+        <div class="resultat">
+          <span class="libelle">Coût total du crédit</span>
+          <span class="valeur" id="res-cout">—</span>
+        </div>
+        <div class="resultat">
+          <span class="libelle">Taux d'endettement</span>
+          <span class="valeur" id="res-endettement">—</span>
+        </div>
+      </div>
+      <p id="message-endettement" class="message"></p>
+    </section>
+
+    <!-- Comparaison avec une deuxième offre -->
+    <section class="carte">
+      <h2>Comparer avec une autre offre</h2>
+      <div class="champs">
+        <div class="champ">
+          <label for="taux2">Taux annuel de l'offre 2 (%)</label>
+          <input type="number" id="taux2" value="6" min="0" step="0.1">
+        </div>
+        <div class="champ">
+          <label for="duree2">Durée de l'offre 2 (mois)</label>
+          <input type="number" id="duree2" value="120" min="1" step="1">
+        </div>
+      </div>
+      <p id="resultat-comparaison" class="message"></p>
+    </section>
+
+    <!-- Graphique -->
+    <section class="carte">
+      <h2>Évolution du capital restant dû</h2>
+      <canvas id="graphique" width="800" height="300"></canvas>
+    </section>
+
+    <!-- Tableau d'amortissement -->
+    <section class="carte">
+      <div class="entete-tableau">
+        <h2>Tableau d'amortissement</h2>
+        <button id="btn-csv" type="button">Exporter en CSV</button>
+      </div>
+      <div class="tableau-conteneur">
+        <table>
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th>Mensualité</th>
+              <th>Intérêts</th>
+              <th>Capital remboursé</th>
+              <th>Assurance</th>
+              <th>Reste dû</th>
+            </tr>
+          </thead>
+          <tbody id="corps-tableau"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projet étudiant — HTML, CSS et JavaScript. Version Python disponible dans le même dépôt.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

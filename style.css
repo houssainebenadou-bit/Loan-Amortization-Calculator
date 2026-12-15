@@ -1,0 +1,216 @@
+/* Simulateur de crédit — feuille de style simple */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f5;
+  color: #1f2a26;
+}
+
+header {
+  background-color: #14532d;
+  color: #ffffff;
+  text-align: center;
+  padding: 32px 16px;
+}
+
+header h1 {
+  margin: 0 0 8px 0;
+  font-size: 30px;
+}
+
+header p {
+  margin: 0;
+  color: #d7e8dc;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.carte {
+  background-color: #ffffff;
+  border: 1px solid #dde5e0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.carte h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #14532d;
+}
+
+/* Champs du formulaire : deux colonnes sur écran large */
+.champs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.champ input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b9c6bf;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.champ input:focus {
+  outline: 2px solid #1d7a44;
+  border-color: #1d7a44;
+}
+
+button {
+  margin-top: 18px;
+  padding: 11px 26px;
+  background-color: #1d7a44;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #14532d;
+}
+
+.erreur {
+  color: #b3261e;
+  font-weight: bold;
+  min-height: 20px;
+  margin: 14px 0 0 0;
+}
+
+/* Cartes de résultats */
+.resultats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.resultat {
+  background-color: #eef5f0;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.resultat .libelle {
+  display: block;
+  font-size: 13px;
+  color: #4a5a52;
+  margin-bottom: 6px;
+}
+
+.resultat .valeur {
+  font-size: 19px;
+  font-weight: bold;
+  color: #14532d;
+}
+
+.message {
+  margin: 14px 0 0 0;
+  line-height: 1.5;
+}
+
+.message.bon {
+  color: #1d7a44;
+}
+
+.message.attention {
+  color: #b3261e;
+}
+
+/* Graphique */
+canvas {
+  width: 100%;
+  height: auto;
+}
+
+/* Tableau */
+.entete-tableau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.entete-tableau button {
+  margin-top: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.tableau-conteneur {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #dde5e0;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid #eef1ef;
+}
+
+th:first-child, td:first-child {
+  text-align: left;
+}
+
+thead th {
+  background-color: #14532d;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f7faf8;
+}
+
+footer {
+  text-align: center;
+  color: #6b7a72;
+  font-size: 14px;
+  padding: 10px 16px 30px 16px;
+}
+
+/* Petits écrans : une seule colonne */
+@media (max-width: 640px) {
+  .champs {
+    grid-template-columns: 1fr;
+  }
+
+  .resultats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+}

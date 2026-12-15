@@ -46,9 +46,16 @@ if st.button("Calculer"):
     col2.metric("Coût total du crédit", f"{cout_total:,.2f} DH")
 
     st.subheader("Tableau d'amortissement")
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, width="stretch")
+
+    # Télécharger le tableau en CSV (ouvrable avec Excel)
+    csv = df.to_csv(index=False, sep=";").encode("utf-8-sig")
+    st.download_button(
+        "Exporter en CSV",
+        data=csv,
+        file_name="tableau-amortissement.csv",
+        mime="text/csv",
+    )
 
     fig = px.line(df, x="Mois", y="Reste dû", title="Évolution du capital restant dû")
-    st.plotly_chart(fig, use_container_width=True)
-
-
+    st.plotly_chart(fig, width="stretch")

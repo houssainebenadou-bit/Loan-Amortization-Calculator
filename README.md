@@ -45,3 +45,12 @@ Version web : ouvrir simplement le fichier `index.html` dans un navigateur.
 ![Aperçu1](screenshot1.png)
 ![Aperçu2](screenshot2.png)
 ![Aperçu3](screenshot3.png)
+
+## Construction
+
+Projet conçu, développé, déployé et maintenu par El Houssaine Benadou
+(version Python/Streamlit et version web HTML/CSS/JavaScript partageant
+la même logique de calcul). Le seuil d'endettement de 33 % affiché par
+la version web est un repère indicatif couramment utilisé, pas une norme
+officielle sourcée dans ce dépôt : chaque banque applique ses propres
+règles d'octroi.

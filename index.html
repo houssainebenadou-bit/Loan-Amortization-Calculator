@@ -3,129 +3,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulateur de crédit</title>
+  <meta name="description" content="Simulateur de crédit gratuit : mensualité, coût total, remboursement anticipé, taux d'endettement, comparaison d'offres et tableau d'amortissement exportable en CSV.">
+  <title>Simulateur de crédit — Loan Amortization Calculator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
+    <p class="sur-titre">Loan Amortization Calculator</p>
     <h1>Simulateur de crédit</h1>
-    <p>Calculez votre mensualité, le coût total du crédit et le tableau d'amortissement.</p>
+    <p class="sous-titre">Mensualité, coût total, remboursement anticipé et tableau
+      d'amortissement — calculés instantanément dans votre navigateur.</p>
   </header>
 
   <main>
-    <!-- Formulaire de saisie -->
-    <section class="carte">
-      <h2>Votre crédit</h2>
+    <div class="grille-haut">
+      <!-- Formulaire de saisie -->
+      <section class="carte" aria-labelledby="titre-formulaire">
+        <h2 id="titre-formulaire">Votre crédit</h2>
 
-      <div class="champs">
-        <div class="champ">
-          <label for="montant">Montant du projet (DH)</label>
-          <input type="number" id="montant" value="100000" min="1000" step="1000">
+        <div class="champs">
+          <div class="champ">
+            <label for="montant">Montant du projet (DH)</label>
+            <input type="number" id="montant" value="100000" min="1" max="100000000" step="1000" inputmode="decimal">
+          </div>
+
+          <div class="champ">
+            <label for="apport">Apport personnel (DH)</label>
+            <input type="number" id="apport" value="0" min="0" step="1000" inputmode="decimal">
+            <small>Déduit du montant : vous n'empruntez que le reste.</small>
+          </div>
+
+          <div class="champ">
+            <label for="taux">Taux annuel (%)</label>
+            <input type="number" id="taux" value="5" min="0" max="30" step="0.1" inputmode="decimal">
+          </div>
+
+          <div class="champ">
+            <label for="duree">Durée (mois)</label>
+            <input type="number" id="duree" value="120" min="1" max="600" step="1" inputmode="numeric">
+            <small>120 mois = 10 ans. Maximum 600 mois.</small>
+          </div>
+
+          <div class="champ">
+            <label for="assurance">Assurance mensuelle (DH)</label>
+            <input type="number" id="assurance" value="0" min="0" step="10" inputmode="decimal">
+          </div>
+
+          <div class="champ">
+            <label for="frais">Frais de dossier (DH)</label>
+            <input type="number" id="frais" value="0" min="0" step="100" inputmode="decimal">
+            <small>Frais uniques, comptés dans le coût total.</small>
+          </div>
+
+          <div class="champ">
+            <label for="remboursement-anticipe">Remboursement anticipé mensuel (DH)</label>
+            <input type="number" id="remboursement-anticipe" value="0" min="0" step="100" inputmode="decimal">
+            <small>Montant payé en plus chaque mois pour finir plus tôt.</small>
+          </div>
+
+          <div class="champ">
+            <label for="revenu">Revenu mensuel (DH, optionnel)</label>
+            <input type="number" id="revenu" value="" min="0" step="500" placeholder="Ex : 8000" inputmode="decimal">
+            <small>Sert uniquement au taux d'endettement.</small>
+          </div>
         </div>
 
-        <div class="champ">
-          <label for="apport">Apport personnel (DH)</label>
-          <input type="number" id="apport" value="0" min="0" step="1000">
+        <p id="erreur" class="erreur" role="alert"></p>
+
+        <div class="actions">
+          <button id="btn-calculer" type="button">Calculer</button>
+          <button id="btn-partager" type="button" class="secondaire">Copier le lien de partage</button>
+          <button id="btn-imprimer" type="button" class="secondaire">Imprimer</button>
+        </div>
+        <p id="message-partage" class="message" aria-live="polite"></p>
+      </section>
+
+      <!-- Résultats -->
+      <section class="carte" aria-labelledby="titre-resultats">
+        <h2 id="titre-resultats">Résultats</h2>
+
+        <div class="resultat-principal">
+          <span class="libelle">Mensualité totale (assurance comprise)</span>
+          <span class="valeur" id="res-mensualite-totale">—</span>
+          <span class="detail" id="res-detail-mensualite"></span>
         </div>
 
-        <div class="champ">
-          <label for="taux">Taux annuel (%)</label>
-          <input type="number" id="taux" value="5" min="0" step="0.1">
+        <div class="resultats">
+          <div class="resultat">
+            <span class="libelle">Capital emprunté</span>
+            <span class="valeur" id="res-capital">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Durée réelle</span>
+            <span class="valeur" id="res-duree">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Intérêts totaux</span>
+            <span class="valeur" id="res-interets">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Assurance totale</span>
+            <span class="valeur" id="res-assurance-totale">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Frais de dossier</span>
+            <span class="valeur" id="res-frais">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Coût total du crédit</span>
+            <span class="valeur" id="res-cout">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Total remboursé</span>
+            <span class="valeur" id="res-total">—</span>
+          </div>
+          <div class="resultat">
+            <span class="libelle">Taux d'endettement</span>
+            <span class="valeur" id="res-endettement">—</span>
+          </div>
         </div>
 
-        <div class="champ">
-          <label for="duree">Durée (mois)</label>
-          <input type="number" id="duree" value="120" min="1" step="1">
-        </div>
+        <p id="message-anticipe" class="encadre" hidden></p>
 
-        <div class="champ">
-          <label for="assurance">Assurance mensuelle (DH)</label>
-          <input type="number" id="assurance" value="0" min="0" step="10">
+        <div class="endettement">
+          <div class="jauge" id="jauge-endettement" role="meter" aria-label="Taux d'endettement"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="jauge-remplissage" id="jauge-remplissage"></div>
+            <div class="jauge-seuil" title="Seuil indicatif de 33 %"></div>
+          </div>
+          <div class="jauge-legende"><span>0 %</span><span>Seuil indicatif : 33 %</span><span>100 %</span></div>
+          <p id="message-endettement" class="message" aria-live="polite"></p>
         </div>
-
-        <div class="champ">
-          <label for="revenu">Revenu mensuel (DH, optionnel)</label>
-          <input type="number" id="revenu" value="" min="0" step="500" placeholder="Ex : 8000">
-        </div>
-      </div>
-
-      <p id="erreur" class="erreur" role="alert"></p>
-      <button id="btn-calculer" type="button">Calculer</button>
-    </section>
-
-    <!-- Résultats -->
-    <section class="carte" aria-live="polite">
-      <h2>Résultats</h2>
-      <div class="resultats">
-        <div class="resultat">
-          <span class="libelle">Capital emprunté</span>
-          <span class="valeur" id="res-capital">—</span>
-        </div>
-        <div class="resultat">
-          <span class="libelle">Mensualité totale</span>
-          <span class="valeur" id="res-mensualite">—</span>
-        </div>
-        <div class="resultat">
-          <span class="libelle">Coût total du crédit</span>
-          <span class="valeur" id="res-cout">—</span>
-        </div>
-        <div class="resultat">
-          <span class="libelle">Taux d'endettement</span>
-          <span class="valeur" id="res-endettement">—</span>
-        </div>
-      </div>
-      <p id="message-endettement" class="message"></p>
-    </section>
+      </section>
+    </div>
 
     <!-- Comparaison avec une deuxième offre -->
-    <section class="carte">
-      <h2>Comparer avec une autre offre</h2>
-      <div class="champs">
+    <section class="carte" aria-labelledby="titre-comparaison">
+      <h2 id="titre-comparaison">Comparer avec une autre offre</h2>
+      <p class="intro">Même capital emprunté, même assurance et même remboursement
+        anticipé pour les deux offres : seuls le taux, la durée et les frais changent.</p>
+
+      <div class="champs champs-trois">
         <div class="champ">
           <label for="taux2">Taux annuel de l'offre 2 (%)</label>
-          <input type="number" id="taux2" value="6" min="0" step="0.1">
+          <input type="number" id="taux2" value="6" min="0" max="30" step="0.1" inputmode="decimal">
         </div>
         <div class="champ">
           <label for="duree2">Durée de l'offre 2 (mois)</label>
-          <input type="number" id="duree2" value="120" min="1" step="1">
+          <input type="number" id="duree2" value="120" min="1" max="600" step="1" inputmode="numeric">
+        </div>
+        <div class="champ">
+          <label for="frais2">Frais de dossier de l'offre 2 (DH)</label>
+          <input type="number" id="frais2" value="0" min="0" step="100" inputmode="decimal">
         </div>
       </div>
-      <p id="resultat-comparaison" class="message"></p>
+
+      <p id="erreur-comparaison" class="erreur" role="alert"></p>
+
+      <div class="offres">
+        <article class="offre" id="offre1">
+          <h3>Offre 1 <span class="badge" id="badge-offre1" hidden>La moins chère</span></h3>
+          <dl>
+            <div><dt>Mensualité totale</dt><dd id="offre1-mensualite">—</dd></div>
+            <div><dt>Coût total</dt><dd id="offre1-cout">—</dd></div>
+            <div><dt>Durée réelle</dt><dd id="offre1-duree">—</dd></div>
+          </dl>
+        </article>
+        <article class="offre" id="offre2">
+          <h3>Offre 2 <span class="badge" id="badge-offre2" hidden>La moins chère</span></h3>
+          <dl>
+            <div><dt>Mensualité totale</dt><dd id="offre2-mensualite">—</dd></div>
+            <div><dt>Coût total</dt><dd id="offre2-cout">—</dd></div>
+            <div><dt>Durée réelle</dt><dd id="offre2-duree">—</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p id="resultat-comparaison" class="message" aria-live="polite"></p>
     </section>
 
     <!-- Graphique -->
-    <section class="carte">
-      <h2>Évolution du capital restant dû</h2>
-      <canvas id="graphique" width="800" height="300"></canvas>
+    <section class="carte" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique">Évolution du capital restant dû</h2>
+      <canvas id="graphique" role="img"
+              aria-label="Graphique du capital restant dû, qui diminue jusqu'à zéro à la fin du crédit."></canvas>
     </section>
 
     <!-- Tableau d'amortissement -->
-    <section class="carte">
+    <section class="carte" aria-labelledby="titre-tableau">
       <div class="entete-tableau">
-        <h2>Tableau d'amortissement</h2>
-        <button id="btn-csv" type="button">Exporter en CSV</button>
+        <h2 id="titre-tableau">Tableau d'amortissement</h2>
+        <div class="actions-tableau">
+          <div class="bascule" role="group" aria-label="Affichage du tableau">
+            <button id="btn-mensuel" type="button" aria-pressed="true">Mensuel</button>
+            <button id="btn-annuel" type="button" aria-pressed="false">Annuel</button>
+          </div>
+          <button id="btn-csv" type="button" class="secondaire">Exporter en CSV</button>
+        </div>
       </div>
       <div class="tableau-conteneur">
         <table>
-          <thead>
-            <tr>
-              <th>Mois</th>
-              <th>Mensualité</th>
-              <th>Intérêts</th>
-              <th>Capital remboursé</th>
-              <th>Assurance</th>
-              <th>Reste dû</th>
-            </tr>
-          </thead>
+          <thead id="entete-corps-tableau"></thead>
           <tbody id="corps-tableau"></tbody>
         </table>
       </div>
+      <p class="note">La dernière mensualité est ajustée pour que le reste dû tombe exactement à zéro.</p>
     </section>
   </main>
 
   <footer>
-    <p>Projet étudiant — HTML, CSS et JavaScript. Version Python disponible dans le même dépôt.</p>
+    <p>Projet étudiant — HTML, CSS et JavaScript, sans bibliothèque.
+      Le seuil d'endettement de 33 % est un repère indicatif, pas une règle officielle :
+      chaque banque applique ses propres critères.</p>
   </footer>
 
   <script src="script.js"></script>

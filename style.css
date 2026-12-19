@@ -1,4 +1,16 @@
-/* Simulateur de crédit — feuille de style simple */
+/* Simulateur de crédit — feuille de style */
+
+:root {
+  --vert-fonce: #14532d;
+  --vert: #1d7a44;
+  --vert-clair: #eef5f0;
+  --bordure: #dde5e0;
+  --texte: #1f2a26;
+  --texte-doux: #4a5a52;
+  --rouge: #b3261e;
+  --orange: #b26a00;
+  --fond: #f4f6f5;
+}
 
 * {
   box-sizing: border-box;
@@ -7,52 +19,92 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f6f5;
-  color: #1f2a26;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.45;
 }
 
 header {
-  background-color: #14532d;
+  background: linear-gradient(135deg, #0f4023, var(--vert-fonce) 55%, var(--vert));
   color: #ffffff;
   text-align: center;
-  padding: 32px 16px;
+  padding: 36px 16px 30px;
+}
+
+.sur-titre {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a9d3b8;
 }
 
 header h1 {
-  margin: 0 0 8px 0;
-  font-size: 30px;
+  margin: 0 0 8px;
+  font-size: 34px;
 }
 
-header p {
-  margin: 0;
+.sous-titre {
+  margin: 0 auto;
+  max-width: 620px;
   color: #d7e8dc;
 }
 
 main {
-  max-width: 900px;
+  max-width: 1080px;
   margin: 24px auto;
   padding: 0 16px;
 }
 
 .carte {
   background-color: #ffffff;
-  border: 1px solid #dde5e0;
-  border-radius: 10px;
-  padding: 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 22px;
   margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(20, 83, 45, 0.06);
 }
 
 .carte h2 {
-  margin-top: 0;
+  margin: 0 0 16px;
   font-size: 20px;
-  color: #14532d;
+  color: var(--vert-fonce);
 }
 
-/* Champs du formulaire : deux colonnes sur écran large */
+.intro,
+.note {
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.intro {
+  margin: -8px 0 16px;
+}
+
+.note {
+  margin: 12px 0 0;
+}
+
+/* Formulaire et résultats côte à côte sur écran large */
+.grille-haut {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.grille-haut .carte {
+  margin-bottom: 20px;
+}
+
 .champs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+
+.champs-trois {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .champ label {
@@ -62,86 +114,278 @@ main {
   font-weight: bold;
 }
 
+.champ small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--texte-doux);
+}
+
 .champ input {
   width: 100%;
   padding: 10px;
   border: 1px solid #b9c6bf;
   border-radius: 6px;
   font-size: 16px;
+  background: #ffffff;
+  color: var(--texte);
 }
 
 .champ input:focus {
-  outline: 2px solid #1d7a44;
-  border-color: #1d7a44;
+  outline: 2px solid var(--vert);
+  border-color: var(--vert);
 }
 
 button {
-  margin-top: 18px;
-  padding: 11px 26px;
-  background-color: #1d7a44;
+  padding: 11px 20px;
+  background-color: var(--vert);
   color: #ffffff;
-  border: none;
+  border: 1px solid var(--vert);
   border-radius: 6px;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 button:hover {
-  background-color: #14532d;
+  background-color: var(--vert-fonce);
+}
+
+button.secondaire {
+  background-color: #ffffff;
+  color: var(--vert-fonce);
+  border-color: #b9c6bf;
+}
+
+button.secondaire:hover {
+  background-color: var(--vert-clair);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #7fc79b;
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .erreur {
-  color: #b3261e;
+  color: var(--rouge);
   font-weight: bold;
   min-height: 20px;
-  margin: 14px 0 0 0;
+  margin: 14px 0 0;
 }
 
-/* Cartes de résultats */
+.erreur:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.message {
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+.message.bon {
+  color: var(--vert);
+}
+
+.message.attention {
+  color: var(--rouge);
+}
+
+/* Résultats */
+.resultat-principal {
+  background: var(--vert-clair);
+  border: 1px solid #cfe3d6;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.resultat-principal .libelle {
+  display: block;
+  font-size: 13px;
+  color: var(--texte-doux);
+  margin-bottom: 4px;
+}
+
+.resultat-principal .valeur {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--vert-fonce);
+}
+
+.resultat-principal .detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--texte-doux);
+}
+
 .resultats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .resultat {
-  background-color: #eef5f0;
+  background-color: #f7faf8;
+  border: 1px solid #e6eee9;
   border-radius: 8px;
-  padding: 14px;
+  padding: 12px;
   text-align: center;
 }
 
 .resultat .libelle {
   display: block;
-  font-size: 13px;
-  color: #4a5a52;
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--texte-doux);
+  margin-bottom: 5px;
 }
 
 .resultat .valeur {
-  font-size: 19px;
+  font-size: 17px;
   font-weight: bold;
-  color: #14532d;
+  color: var(--vert-fonce);
+  overflow-wrap: anywhere;
 }
 
-.message {
-  margin: 14px 0 0 0;
-  line-height: 1.5;
+.encadre {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: #fff8e6;
+  border: 1px solid #f0dc9f;
+  border-radius: 8px;
+  color: #6b4e00;
 }
 
-.message.bon {
-  color: #1d7a44;
+/* Jauge du taux d'endettement */
+.endettement {
+  margin-top: 18px;
 }
 
-.message.attention {
-  color: #b3261e;
+.jauge {
+  position: relative;
+  height: 16px;
+  background: #e6eee9;
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-/* Graphique */
-canvas {
+.jauge-remplissage {
+  height: 100%;
+  width: 0;
+  background: var(--vert);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.jauge-remplissage.moyen {
+  background: #e0a100;
+}
+
+.jauge-remplissage.eleve {
+  background: var(--rouge);
+}
+
+.jauge-seuil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33%;
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(31, 42, 38, 0.35);
+}
+
+.jauge-legende {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--texte-doux);
+}
+
+/* Comparaison des offres */
+.offres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.offre {
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fbfdfc;
+}
+
+.offre.gagnante {
+  border-color: var(--vert);
+  background: var(--vert-clair);
+  box-shadow: 0 0 0 1px var(--vert) inset;
+}
+
+.offre h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--vert-fonce);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--vert);
+  color: #ffffff;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.offre dl {
+  margin: 0;
+}
+
+.offre dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid #e6eee9;
+}
+
+.offre dt {
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+.offre dd {
+  margin: 0;
+  font-weight: bold;
+  color: var(--vert-fonce);
+  text-align: right;
+}
+
+/* Graphique : la taille réelle est gérée en JavaScript (haute résolution) */
+#graphique {
+  display: block;
   width: 100%;
-  height: auto;
+  height: 320px;
 }
 
 /* Tableau */
@@ -150,19 +394,49 @@ canvas {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.entete-tableau button {
-  margin-top: 0;
-  padding: 8px 16px;
-  font-size: 14px;
+.entete-tableau h2 {
+  margin: 0;
+}
+
+.actions-tableau {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bascule {
+  display: inline-flex;
+  border: 1px solid #b9c6bf;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bascule button {
+  border: none;
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--vert-fonce);
+  padding: 10px 16px;
+}
+
+.bascule button[aria-pressed="true"] {
+  background: var(--vert);
+  color: #ffffff;
+}
+
+.actions-tableau > button {
+  padding: 10px 16px;
 }
 
 .tableau-conteneur {
-  max-height: 420px;
-  overflow-y: auto;
-  border: 1px solid #dde5e0;
+  max-height: 460px;
+  overflow: auto;
+  border: 1px solid var(--bordure);
   border-radius: 6px;
 }
 
@@ -170,23 +444,27 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
+  white-space: nowrap;
 }
 
-th, td {
+th,
+td {
   padding: 8px 10px;
   text-align: right;
   border-bottom: 1px solid #eef1ef;
 }
 
-th:first-child, td:first-child {
+th:first-child,
+td:first-child {
   text-align: left;
 }
 
 thead th {
-  background-color: #14532d;
+  background-color: var(--vert-fonce);
   color: #ffffff;
   position: sticky;
   top: 0;
+  z-index: 1;
 }
 
 tbody tr:nth-child(even) {
@@ -197,12 +475,36 @@ footer {
   text-align: center;
   color: #6b7a72;
   font-size: 14px;
-  padding: 10px 16px 30px 16px;
+  padding: 10px 16px 30px;
 }
 
-/* Petits écrans : une seule colonne */
-@media (max-width: 640px) {
-  .champs {
+footer p {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Écrans moyens et petits */
+@media (max-width: 860px) {
+  .grille-haut {
+    grid-template-columns: 1fr;
+  }
+
+  .champs-trois {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  header h1 {
+    font-size: 26px;
+  }
+
+  .carte {
+    padding: 16px;
+  }
+
+  .champs,
+  .offres {
     grid-template-columns: 1fr;
   }
 
@@ -210,7 +512,58 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 
-  header h1 {
-    font-size: 24px;
+  .resultat-principal .valeur {
+    font-size: 26px;
+  }
+
+  #graphique {
+    height: 240px;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Impression : résultats, graphique et tableau complet */
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  header {
+    background: #ffffff;
+    color: var(--texte);
+    padding: 10px 0;
+  }
+
+  .sur-titre,
+  .sous-titre {
+    color: var(--texte-doux);
+  }
+
+  main {
+    margin: 0;
+    max-width: none;
+  }
+
+  .carte {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .actions,
+  .actions-tableau,
+  #message-partage {
+    display: none;
+  }
+
+  .tableau-conteneur {
+    max-height: none;
+    overflow: visible;
+  }
+
+  thead th {
+    position: static;
   }
 }

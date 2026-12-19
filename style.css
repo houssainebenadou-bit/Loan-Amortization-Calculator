@@ -346,6 +346,10 @@ input:focus-visible {
   color: var(--vert-fonce);
 }
 
+.badge[hidden] {
+  display: none;
+}
+
 .badge {
   display: inline-block;
   margin-left: 8px;

@@ -240,13 +240,16 @@ function dessinerGraphique(lignes, capital) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, largeur, hauteur);
 
-  const margeGauche = 78;
-  const margeDroite = 16;
+  const duree = lignes.length;
+  // Marges calculées d'après la largeur réelle des étiquettes,
+  // pour qu'aucun montant ni le dernier mois ne soient coupés.
+  ctx.font = "12px Arial";
+  const margeGauche = Math.ceil(ctx.measureText(formatDH(capital)).width) + 16;
+  const margeDroite = Math.ceil(ctx.measureText("Mois " + duree).width / 2) + 4;
   const margeHaut = 16;
   const margeBas = 34;
   const zoneLargeur = largeur - margeGauche - margeDroite;
   const zoneHauteur = hauteur - margeHaut - margeBas;
-  const duree = lignes.length;
 
   const x = function (mois) {
     return margeGauche + zoneLargeur * mois / duree;

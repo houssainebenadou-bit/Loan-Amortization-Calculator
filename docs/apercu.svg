@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="titre description">
+  <title id="titre">Loan Amortization Calculator — aperçu</title>
+  <desc id="description">Simulateur de crédit : exemple de 100 000 DH à 5 % sur 120 mois, mensualité de 1 060,66 DH.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4023"/>
+      <stop offset="0.55" stop-color="#14532d"/>
+      <stop offset="1" stop-color="#1d7a44"/>
+    </linearGradient>
+    <linearGradient id="courbe-fond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d7a44" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1d7a44" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#fond)"/>
+  <circle cx="1120" cy="-40" r="230" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1040" cy="660" r="190" fill="#ffffff" opacity="0.05"/>
+
+  <text x="64" y="86" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="4" fill="#a9d3b8">LOAN AMORTIZATION CALCULATOR</text>
+  <text x="64" y="150" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="bold" fill="#ffffff">Simulateur de crédit</text>
+  <text x="64" y="196" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#d7e8dc">Mensualité · coût total · remboursement anticipé</text>
+  <text x="64" y="232" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#d7e8dc">comparaison d'offres · tableau d'amortissement</text>
+
+  <!-- Carte d'exemple vérifié -->
+  <rect x="64" y="282" width="520" height="252" rx="18" fill="#ffffff"/>
+  <text x="96" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#4a5a52">Exemple : 100 000 DH · 5 % · 120 mois</text>
+  <text x="96" y="396" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="bold" fill="#14532d">1 060,66 DH</text>
+  <text x="96" y="430" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#4a5a52">de mensualité</text>
+  <line x1="96" y1="458" x2="552" y2="458" stroke="#dde5e0" stroke-width="2"/>
+  <text x="96" y="490" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1f2a26">Coût total du crédit : <tspan font-weight="bold" fill="#14532d">27 278,62 DH</tspan></text>
+  <text x="96" y="522" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1f2a26">Total remboursé : <tspan font-weight="bold" fill="#14532d">127 278,62 DH</tspan></text>
+
+  <!-- Mini graphique du capital restant dû -->
+  <rect x="624" y="282" width="512" height="252" rx="18" fill="#ffffff"/>
+  <text x="656" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#4a5a52">Capital restant dû</text>
+  <line x1="676" y1="368" x2="1084" y2="368" stroke="#eef1ef" stroke-width="2"/>
+  <line x1="676" y1="418" x2="1084" y2="418" stroke="#eef1ef" stroke-width="2"/>
+  <line x1="676" y1="468" x2="1084" y2="468" stroke="#eef1ef" stroke-width="2"/>
+  <path d="M676,362 C790,392 900,440 1084,492 L1084,492 L676,492 Z" fill="url(#courbe-fond)"/>
+  <path d="M676,362 C790,392 900,440 1084,492" fill="none" stroke="#1d7a44" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="676" cy="362" r="7" fill="#14532d"/>
+  <circle cx="1084" cy="492" r="7" fill="#14532d"/>
+  <text x="656" y="518" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#4a5a52">Mois 1</text>
+  <text x="1018" y="518" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#4a5a52">Mois 120</text>
+
+  <text x="64" y="586" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#d7e8dc">HTML · CSS · JavaScript — sans bibliothèque, calcul instantané dans le navigateur</text>
+</svg>

@@ -1,56 +1,83 @@
 # Loan Amortization Calculator
 
-🔗 Lien de l'application : [Easy Loan Amortization](https://easy-loan-amortization.streamlit.app)
+[![CI](https://github.com/houssainebenadou-bit/Loan-Amortization-Calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/houssainebenadou-bit/Loan-Amortization-Calculator/actions/workflows/ci.yml)
 
-🔗 Version web : [Simulateur de crédit](https://houssainebenadou-bit.github.io/Loan-Amortization-Calculator/)
+## ▶ [Ouvrir le simulateur de crédit](https://houssainebenadou-bit.github.io/Loan-Amortization-Calculator/)
 
-Application web qui calcule la mensualité d'un crédit et affiche le tableau d'amortissement.
-Le projet existe en deux versions qui partagent la même logique de calcul :
+Application web gratuite qui calcule la mensualité d'un crédit, son coût total
+et son tableau d'amortissement. Le calcul se fait instantanément dans le
+navigateur, sans inscription et sans envoyer de données à un serveur.
 
-- **Version Python** (`app.py`, Streamlit) : la version déployée en ligne.
-- **Version web** (`index.html`, `style.css`, `script.js`) : HTML, CSS et JavaScript,
-  sans aucune bibliothèque, à ouvrir directement dans le navigateur.
+![Aperçu du simulateur de crédit](docs/apercu.svg)
+
+*Exemple vérifié : 100 000 DH empruntés à 5 % sur 120 mois donnent une
+mensualité de 1 060,66 DH et un coût total de 27 278,62 DH.*
 
 ## Fonctionnalités
 
-Version Python :
-- Calcul de la mensualité et du coût total du crédit
-- Tableau d'amortissement mois par mois (intérêts, capital remboursé, reste dû)
-- Export du tableau en CSV
-- Graphique de l'évolution du capital restant dû
-
-Version web, en plus :
-- Apport personnel et assurance mensuelle
-- Taux d'endettement par rapport au revenu (seuil indicatif de 33 %)
-- Comparaison avec une deuxième offre (taux et durée différents)
-- Export du tableau en CSV
+- **Mensualité et coût total** à partir du montant du projet, de l'apport
+  personnel, du taux annuel et de la durée
+- **Assurance mensuelle et frais de dossier** intégrés au coût total et au
+  total remboursé
+- **Remboursement anticipé mensuel** : montant payé en plus chaque mois, avec
+  la durée réelle, les mois gagnés et les intérêts économisés
+  (exemple : +200 DH/mois sur le crédit ci-dessus le termine en 97 mois au
+  lieu de 120 et économise 5 624,74 DH d'intérêts)
+- **Taux d'endettement** par rapport au revenu mensuel, avec jauge visuelle
+  (seuil indicatif de 33 %, voir la note plus bas)
+- **Comparaison de deux offres** (taux, durée et frais différents) présentées
+  en cartes, avec l'offre la moins chère mise en évidence et l'économie réalisée
+- **Graphique** de l'évolution du capital restant dû
+- **Tableau d'amortissement** mensuel ou annuel, avec la dernière mensualité
+  ajustée pour tomber exactement à zéro
+- **Export CSV** du tableau (ouvrable avec Excel), assurance et remboursement
+  anticipé compris
+- **Lien de partage** : les paramètres de la simulation sont copiés dans
+  l'adresse, pour rouvrir exactement la même simulation
+- **Impression** propre des résultats, du graphique et du tableau
+- Recalcul automatique à chaque saisie et validation des entrées
+  (montants négatifs, apport supérieur au projet, durée ou taux hors limites…)
 
 ## Technologies
 
-Python, Streamlit, pandas, plotly — et HTML, CSS, JavaScript pour la version web.
+Version web (celle mise en avant ci-dessus) : **HTML, CSS et JavaScript**,
+sans aucune bibliothèque. Le graphique est dessiné directement sur un
+`<canvas>`.
+
+Le dépôt contient aussi une **version Python** (`app.py`, avec Streamlit,
+pandas et plotly) qui reprend la même logique de calcul et les mêmes entrées
+(apport, assurance, frais, remboursement anticipé, revenu). Elle se lance en
+local, voir ci-dessous.
 
 ## Lancer le projet
 
+Version web : ouvrir simplement le fichier `index.html` dans un navigateur,
+ou utiliser la [version en ligne](https://houssainebenadou-bit.github.io/Loan-Amortization-Calculator/).
+
 Version Python :
 
-```
+```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Version web : ouvrir simplement le fichier `index.html` dans un navigateur.
+## Tests
 
-## Aperçu
+Les calculs sont couverts par des tests automatiques, relancés à chaque
+modification par GitHub Actions (voir le badge CI en haut de page) :
 
-![Aperçu1](screenshot1.png)
-![Aperçu2](screenshot2.png)
-![Aperçu3](screenshot3.png)
+```bash
+node tests/test_calcul.js   # mensualité, tableau, remboursement anticipé, validation
+python -m unittest discover -s tests   # même logique côté Python
+```
+
+Cas de référence testé des deux côtés : 100 000 DH, 5 % par an, 120 mois
+→ mensualité de 1 060,66 DH, tableau de 120 lignes se terminant à zéro.
 
 ## Construction
 
-Projet conçu, développé, déployé et maintenu par El Houssaine Benadou
-(version Python/Streamlit et version web HTML/CSS/JavaScript partageant
-la même logique de calcul). Le seuil d'endettement de 33 % affiché par
-la version web est un repère indicatif couramment utilisé, pas une norme
-officielle sourcée dans ce dépôt : chaque banque applique ses propres
-règles d'octroi.
+Projet conçu, développé, déployé et maintenu par El Houssaine Benadou.
+La version web HTML/CSS/JavaScript et la version Python partagent la même
+logique de calcul. Le seuil d'endettement de 33 % affiché par le simulateur
+est un repère indicatif couramment utilisé, pas une norme officielle sourcée
+dans ce dépôt : chaque banque applique ses propres règles d'octroi.

@@ -571,3 +571,16 @@ footer p {
     position: static;
   }
 }
+
+/* Hero : deux actions + réassurance (pattern des grandes pages produit) */
+.hero-actions { margin: 20px 0 10px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.bouton-hero { background: #ffffff; color: var(--vert-fonce); padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+.bouton-hero.fantome { background: transparent; color: #ffffff; border: 1px solid #a9d3b8; }
+.bouton-hero:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.rassurance { margin: 0; font-size: 13px; color: #a9d3b8; }
+.etapes { margin: 0 0 12px; padding-left: 22px; }
+.etapes li { margin-bottom: 8px; }
+details { border-top: 1px solid var(--bordure); padding: 10px 0; }
+summary { cursor: pointer; font-weight: bold; color: var(--vert-fonce); }
+details p { margin: 8px 0 2px; color: var(--texte-doux); }
+.signature { margin-top: 10px; }

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Simulateur de crédit gratuit : mensualité, coût total, remboursement anticipé, taux d'endettement, comparaison d'offres et tableau d'amortissement exportable en CSV.">
   <title>Simulateur de crédit — Loan Amortization Calculator</title>
+  <meta name="author" content="El Houssaine Benadou">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simulateur de crédit — Loan Amortization Calculator">
+  <meta property="og:description" content="Mensualité, coût total, comparaison de deux offres et tableau d'amortissement exportable en CSV — gratuit, sans inscription, calculé dans votre navigateur.">
+  <meta property="og:url" content="https://houssainebenadou-bit.github.io/Loan-Amortization-Calculator/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314532d'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial'%3E%25%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,9 +21,14 @@
     <h1>Simulateur de crédit</h1>
     <p class="sous-titre">Mensualité, coût total, remboursement anticipé et tableau
       d'amortissement — calculés instantanément dans votre navigateur.</p>
+    <p class="hero-actions">
+      <a class="bouton-hero" href="#simulateur">Commencer la simulation</a>
+      <a class="bouton-hero fantome" href="#faq">Questions fréquentes</a>
+    </p>
+    <p class="rassurance">Gratuit · sans inscription · aucune donnée envoyée à un serveur</p>
   </header>
 
-  <main>
+  <main id="simulateur">
     <div class="grille-haut">
       <!-- Formulaire de saisie -->
       <section class="carte" aria-labelledby="titre-formulaire">
@@ -209,12 +221,45 @@
       </div>
       <p class="note">La dernière mensualité est ajustée pour que le reste dû tombe exactement à zéro.</p>
     </section>
+
+    <section class="carte" aria-labelledby="titre-comment">
+      <h2 id="titre-comment">Comment ça marche</h2>
+      <ol class="etapes">
+        <li><strong>Entrez votre crédit</strong> — montant, apport, taux et durée.</li>
+        <li><strong>Lisez le coût réel</strong> — mensualité, intérêts, assurance et frais, recalculés à chaque saisie.</li>
+        <li><strong>Comparez et exportez</strong> — une deuxième offre côte à côte, puis le tableau complet en CSV.</li>
+      </ol>
+      <p class="note">Exemple vérifié : 100 000 DH empruntés à 5 % sur 120 mois
+        donnent une mensualité de 1 060,66 DH et un coût total de 27 278,62 DH.</p>
+    </section>
+
+    <section class="carte" id="faq" aria-labelledby="titre-faq">
+      <h2 id="titre-faq">Questions fréquentes</h2>
+      <details><summary>Est-ce vraiment gratuit ?</summary>
+        <p>Oui. Le simulateur est gratuit, sans inscription et sans compte :
+        tout le calcul se fait dans votre navigateur.</p></details>
+      <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
+        <p>Non. Aucune saisie ne quitte votre appareil ; le lien de partage
+        contient seulement les paramètres de la simulation que vous choisissez
+        de partager.</p></details>
+      <details><summary>Le seuil de 33 % est-il une règle officielle ?</summary>
+        <p>Non, c'est un repère indicatif couramment utilisé. Chaque banque
+        applique ses propres critères d'octroi : seul votre établissement
+        peut confirmer votre capacité d'emprunt.</p></details>
+      <details><summary>Puis-je comparer deux banques ?</summary>
+        <p>Oui : la section de comparaison oppose deux offres (taux, durée,
+        frais) à capital égal et met en évidence la moins chère, avec
+        l'économie réalisée.</p></details>
+    </section>
   </main>
 
   <footer>
     <p>Projet étudiant — HTML, CSS et JavaScript, sans bibliothèque.
       Le seuil d'endettement de 33 % est un repère indicatif, pas une règle officielle :
       chaque banque applique ses propres critères.</p>
+    <p class="signature">© 2026 El Houssaine Benadou ·
+      <a href="mailto:houssainebenadou@gmail.com">houssainebenadou@gmail.com</a> ·
+      <a href="https://github.com/houssainebenadou-bit" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
 
   <script src="script.js"></script>

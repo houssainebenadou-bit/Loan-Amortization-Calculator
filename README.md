@@ -81,3 +81,14 @@ La version web HTML/CSS/JavaScript et la version Python partagent la même
 logique de calcul. Le seuil d'endettement de 33 % affiché par le simulateur
 est un repère indicatif couramment utilisé, pas une norme officielle sourcée
 dans ce dépôt : chaque banque applique ses propres règles d'octroi.
+
+## Auteur et contact
+
+Simulateur conçu et maintenu par **El Houssaine Benadou**.
+Une question, une erreur de calcul repérée, une idée d'amélioration ?
+Écrivez à [houssainebenadou@gmail.com](mailto:houssainebenadou@gmail.com)
+ou retrouvez ses autres projets sur
+[github.com/houssainebenadou-bit](https://github.com/houssainebenadou-bit).
+
+© 2026 El Houssaine Benadou. Aucun fichier de licence n'est joint à ce
+dépôt : merci de contacter l'auteur avant toute réutilisation du code.

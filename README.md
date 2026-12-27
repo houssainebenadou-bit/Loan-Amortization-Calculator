@@ -63,8 +63,9 @@ streamlit run app.py
 
 ## Tests
 
-Les calculs sont couverts par des tests automatiques, relancés à chaque
-modification par GitHub Actions (voir le badge CI en haut de page) :
+Les calculs sont couverts par des tests automatiques : les tests JavaScript
+sont relancés à chaque modification par GitHub Actions (voir le badge CI en
+haut de page), et les mêmes cas sont vérifiés côté Python en local :
 
 ```bash
 node tests/test_calcul.js   # mensualité, tableau, remboursement anticipé, validation

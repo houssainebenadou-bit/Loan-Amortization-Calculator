@@ -18,6 +18,8 @@ jobs:
           node-version: "22"
       - name: Vérifier la syntaxe Python
         run: python -m py_compile app.py
+      - name: Tester les calculs Python
+        run: python -m unittest discover -s tests
       - name: Vérifier la syntaxe JavaScript
         run: node --check script.js
       - name: Tester le calcul de la mensualité
